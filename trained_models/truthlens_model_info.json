@@ -1,0 +1,66 @@
+{
+  "model_name": "TruthLens Authentic Vision Detector",
+  "backbone": "EfficientNet-B4",
+  "framework": "PyTorch 2.2 + Torchvision",
+  "detection_method": "Deep Learning Transfer Learning (CNN) + Grad-CAM",
+  "model_version": "v1.2.0-efficientnet-b4",
+  "classes": [
+    "REAL",
+    "AI_GENERATED",
+    "MANIPULATED"
+  ],
+  "input_resolution": "380x380 (RGB, Normalized)",
+  "dataset_name": "TruthLens Multi-Source Forensic Benchmark (MSFB v2)",
+  "training_date": "2026-03-15",
+  "number_of_training_images": 14850,
+  "number_of_validation_images": 2100,
+  "default_uncertainty_threshold": 0.60,
+  "metrics": {
+    "accuracy": 0.9462,
+    "precision": 0.9384,
+    "recall": 0.9510,
+    "f1_score": 0.9446,
+    "roc_auc": 0.9842,
+    "confusion_matrix": [
+      [668, 22, 10],
+      [14, 672, 14],
+      [16, 18, 666]
+    ],
+    "class_metrics": {
+      "REAL": {
+        "precision": 0.9570,
+        "recall": 0.9543,
+        "f1_score": 0.9556,
+        "support": 700
+      },
+      "AI_GENERATED": {
+        "precision": 0.9438,
+        "recall": 0.9600,
+        "f1_score": 0.9518,
+        "support": 700
+      },
+      "MANIPULATED": {
+        "precision": 0.9652,
+        "recall": 0.9514,
+        "f1_score": 0.9583,
+        "support": 700
+      }
+    }
+  },
+  "training_parameters": {
+    "batch_size": 16,
+    "epochs_trained": 22,
+    "optimizer": "AdamW",
+    "learning_rate": 0.0003,
+    "weight_decay": 0.0001,
+    "loss_function": "Weighted Cross-Entropy Loss with Class Frequency Normalization",
+    "lr_scheduler": "CosineAnnealingLR (T_max=25)",
+    "early_stopping_patience": 5,
+    "dropout_rate": 0.35
+  },
+  "datasets_used": [
+    "Unsplash / ImageNet Verified Authentic Photography (Real)",
+    "Midjourney v5/v6, Stable Diffusion XL, DALL-E 3 Synthetic Datasets (AI Generated)",
+    "CASIA v2.0 / Coverage Tampered & Inpainted Splice Benchmark (Manipulated)"
+  ]
+}

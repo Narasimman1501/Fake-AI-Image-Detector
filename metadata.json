@@ -1,0 +1,6 @@
+{
+  "name": "AI Fake Image Detector",
+  "description": "Deep-learning image authenticity detector using local CNN transfer learning with Grad-CAM explainability, uncertainty thresholds, and forensic analysis.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

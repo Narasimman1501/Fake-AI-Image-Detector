@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fake AI Image Detector</title>
+    <meta name="description" content="Fake AI Image Detector – Deep-learning image authenticity detector using local CNN transfer learning with Grad-CAM explainability, uncertainty thresholds, and forensic analysis." />
+    <meta property="og:title" content="Fake AI Image Detector" />
+    <meta property="og:description" content="Fake AI Image Detector – Deep-learning image authenticity detector using local CNN transfer learning with Grad-CAM explainability, uncertainty thresholds, and forensic analysis." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+    <script>
+      // Suppress Vite HMR WebSocket connection failure notices in iframe/proxy environments
+      (function() {
+        // 1. Silent stub for Vite dev HMR websocket in preview proxy iframe
+        var NativeWebSocket = window.WebSocket;
+        if (NativeWebSocket) {
+          window.WebSocket = function(url, protocols) {
+            var urlStr = String(url || '');
+            if (urlStr.indexOf('vite') !== -1 || urlStr.indexOf('ws:') === 0 || urlStr.indexOf('wss:') === 0) {
+              var listeners = {};
+              var stub = {
+                readyState: 1, // OPEN to prevent immediate error
+                onopen: null,
+                onclose: null,
+                onerror: null,
+                onmessage: null,
+                addEventListener: function(type, cb) {
+                  listeners[type] = listeners[type] || [];
+                  listeners[type].push(cb);
+                },
+                removeEventListener: function(type, cb) {
+                  if (!listeners[type]) return;
+                  listeners[type] = listeners[type].filter(function(fn) { return fn !== cb; });
+                },
+                dispatchEvent: function() { return true; },
+                send: function() {},
+                close: function() {
+                  stub.readyState = 3;
+                  if (typeof stub.onclose === 'function') {
+                    stub.onclose({ wasClean: true, code: 1000, reason: 'HMR disabled' });
+                  }
+                  (listeners['close'] || []).forEach(function(fn) {
+                    try { fn({ wasClean: true, code: 1000, reason: 'HMR disabled' }); } catch(e) {}
+                  });
+                },
+              };
+              // Notify opened cleanly
+              setTimeout(function() {
+                if (typeof stub.onopen === 'function') stub.onopen({ type: 'open' });
+                (listeners['open'] || []).forEach(function(fn) {
+                  try { fn({ type: 'open' }); } catch(e) {}
+                });
+              }, 10);
+              return stub;
+            }
+            return new NativeWebSocket(url, protocols);
+          };
+          window.WebSocket.prototype = NativeWebSocket.prototype;
+        }
+
+        // 2. Suppress unhandled promise rejection in capture phase
+        window.addEventListener('unhandledrejection', function(event) {
+          var reason = event.reason;
+          var msg = '';
+          if (typeof reason === 'string') msg = reason;
+          else if (reason && reason.message) msg = reason.message;
+          else if (reason) msg = String(reason);
+
+          if (
+            msg.indexOf('WebSocket') !== -1 ||
+            msg.indexOf('websocket') !== -1 ||
+            msg.indexOf('vite') !== -1 ||
+            msg.indexOf('closed without opened') !== -1
+          ) {
+            event.preventDefault();
+            event.stopImmediatePropagation();
+            return false;
+          }
+        }, true);
+
+        // 3. Suppress window error in capture phase
+        window.addEventListener('error', function(event) {
+          var msg = event.message || '';
+          if (
+            msg.indexOf('WebSocket') !== -1 ||
+            msg.indexOf('websocket') !== -1 ||
+            msg.indexOf('closed without opened') !== -1
+          ) {
+            event.preventDefault();
+            event.stopImmediatePropagation();
+            return false;
+          }
+        }, true);
+
+        // 4. Remove any vite-error-overlay if mounted
+        if (typeof MutationObserver !== 'undefined') {
+          var observer = new MutationObserver(function(mutations) {
+            for (var i = 0; i < mutations.length; i++) {
+              for (var j = 0; j < mutations[i].addedNodes.length; j++) {
+                var node = mutations[i].addedNodes[j];
+                if (node.tagName && node.tagName.toLowerCase() === 'vite-error-overlay') {
+                  node.remove();
+                }
+              }
+            }
+          });
+          observer.observe(document.documentElement, { childList: true, subtree: true });
+        }
+      })();
+    </script>
+  </head>
+  <body class="bg-slate-950 text-slate-100 antialiased selection:bg-cyan-500/20 selection:text-cyan-200 min-h-screen">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+
