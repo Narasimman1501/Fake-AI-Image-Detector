@@ -3,9 +3,9 @@
 > **Important Advisory & Limitation**:
 > Deep-learning image detection is probabilistic. No classifier can guarantee that an image is authentic or AI-generated, especially for images from generators or editing methods not represented in its training data. TruthLens provides empirical feature analysis and Grad-CAM activation mapping to aid human forensic evaluation, but never asserts 100% certainty.
 
-TruthLens is a local, privacy-preserving deep-learning system designed to detect whether an image is **REAL**, **AI GENERATED**, or **MANIPULATED** (edited/spliced), with an automated **UNCERTAIN** fallback when statistical confidence is below configurable thresholds.
+FAID is a local, privacy-preserving deep-learning system designed to detect whether an image is **REAL**, **AI GENERATED**, or **MANIPULATED** (edited/spliced), with an automated **UNCERTAIN** fallback when statistical confidence is below configurable thresholds.
 
-**Zero External APIs**: TruthLens operates entirely on local hardware using a fine-tuned Convolutional Neural Network (CNN) backbone with Transfer Learning (EfficientNet-B4 / Xception) and Grad-CAM explainability. No image is ever uploaded to Gemini, OpenAI, Google Vision, or any third-party cloud.
+**Zero External APIs**: FAID operates entirely on local hardware using a fine-tuned Convolutional Neural Network (CNN) backbone with Transfer Learning (EfficientNet-B4 / Xception) and Grad-CAM explainability. No image is ever uploaded to Gemini, OpenAI, Google Vision, or any third-party cloud.
 
 ---
 
