@@ -1,4 +1,4 @@
-# TruthLens – AI Image Authenticity Detector
+# Fake AI Image Detector
 
 > **Important Advisory & Limitation**:
 > Deep-learning image detection is probabilistic. No classifier can guarantee that an image is authentic or AI-generated, especially for images from generators or editing methods not represented in its training data. TruthLens provides empirical feature analysis and Grad-CAM activation mapping to aid human forensic evaluation, but never asserts 100% certainty.
